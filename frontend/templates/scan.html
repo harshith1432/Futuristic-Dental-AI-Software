@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}AI Scan - DentalVision AI{% endblock %}
+
+{% block content %}
+<div class="container mx-auto flex flex-col items-center max-w-3xl">
+    <div class="text-center mb-10">
+        <h1 class="text-4xl font-bold text-white mb-3">AI Deep Scan</h1>
+        <p class="text-gray-400 text-lg">Upload a clear photo of your teeth for instant AI analysis</p>
+    </div>
+
+    <div class="glass-card w-full p-8 relative overflow-hidden" id="upload-container">
+
+        <!-- Upload Form -->
+        <form id="upload-form" method="POST" enctype="multipart/form-data" action="{{ url_for('scan') }}"
+            class="relative z-10 transition-opacity duration-300">
+
+            <div class="border-2 border-dashed border-gray-600 hover:border-cyan-400 rounded-xl p-12 text-center transition-colors cursor-pointer mb-6"
+                id="drop-area" onclick="document.getElementById('file-input').click()">
+                <div
+                    class="w-20 h-20 mx-auto rounded-full bg-cyan-500/10 flex items-center justify-center mb-4 text-cyan-400 shadow-cyan glow">
+                    <i class="fa-solid fa-cloud-arrow-up text-3xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">Drag & Drop Image Here</h3>
+                <p class="text-gray-400 text-sm">or click to browse files (JPEG, PNG, JPG)</p>
+                <input type="file" id="file-input" name="file" class="hidden" accept="image/jpeg, image/png, image/jpg"
+                    onchange="previewImage(this)">
+            </div>
+
+            <!-- Image Preview -->
+            <div id="image-preview-container"
+                class="hidden mb-6 rounded-xl overflow-hidden border border-gray-700 relative max-h-96 flex items-center justify-center bg-black/50">
+                <img id="image-preview" src="#" alt="Preview" class="max-h-96 object-contain">
+                <!-- Scanning animation overlay (hidden initially) -->
+                <div id="scanning-overlay" class="hidden absolute inset-0 bg-cyan-900/30">
+                    <div class="scan-line"></div>
+                    <div class="grid-overlay"></div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-black/60 px-6 py-3 rounded-full backdrop-blur-md flex items-center space-x-3">
+                            <i class="fa-solid fa-circle-notch fa-spin text-cyan-400 text-xl"></i>
+                            <span class="text-white font-bold tracking-widest text-sm uppercase">Analyzing Deep Neural
+                                Layers...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" id="submit-btn"
+                class="w-full bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-4 px-4 rounded-xl transition-all shadow-cyan shadow-lg opacity-50 cursor-not-allowed text-lg"
+                disabled onclick="startScan(event)">
+                Initialize AI Diagnostics
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('upload-form');
+    const fileInput = document.getElementById('file-input');
+    const previewContainer = document.getElementById('image-preview-container');
+    const previewImageEl = document.getElementById('image-preview');
+    const dropArea = document.getElementById('drop-area');
+    const submitBtn = document.getElementById('submit-btn');
+    const scanningOverlay = document.getElementById('scanning-overlay');
+
+    function previewImage(input) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+
+            reader.onload = function (e) {
+                previewImageEl.src = e.target.result;
+                previewContainer.classList.remove('hidden');
+                dropArea.classList.add('hidden');
+
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                submitBtn.classList.add('animate-pulse-glow');
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    // Handle Drag and Drop
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropArea.addEventListener(eventName, highlight, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, unhighlight, false);
+    });
+
+    function highlight(e) {
+        dropArea.classList.add('border-cyan-400', 'bg-cyan-900/20');
+    }
+
+    function unhighlight(e) {
+        dropArea.classList.remove('border-cyan-400', 'bg-cyan-900/20');
+    }
+
+    dropArea.addEventListener('drop', handleDrop, false);
+
+    function handleDrop(e) {
+        let dt = e.dataTransfer;
+        let files = dt.files;
+        fileInput.files = files;
+        previewImage(fileInput);
+    }
+
+    function startScan(e) {
+        // Show scanning animation
+        scanningOverlay.classList.remove('hidden');
+        submitBtn.innerHTML = 'Connecting to Neural Interface...';
+        submitBtn.classList.remove('animate-pulse-glow');
+
+        // Artificial delay for futuristic effect before actually submitting
+        // Usually, server handles this synchronously, but adding 1.5s client delay makes UI look cooler
+        setTimeout(() => {
+            submitBtn.innerHTML = 'Extracting Features...';
+            // Note: In real app we might just submit right away, but we want the user to see the cool animation briefly
+        }, 1500);
+
+        // Let form submit naturally but show loading state
+    }
+</script>
+{% endblock %}

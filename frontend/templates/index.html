@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}DentalVision AI - Intelligent Dental Diagnostics{% endblock %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-[80vh] text-center relative overflow-hidden">
+    <!-- Animated background elements -->
+    <div
+        class="absolute top-1/4 left-1/4 w-72 h-72 bg-cyan-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse">
+    </div>
+    <div
+        class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse delay-1000">
+    </div>
+
+    <div class="z-10 max-w-4xl mx-auto px-4 mt-12">
+        <h1
+            class="text-6xl md:text-7xl font-extrabold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500 leading-tight">
+            See the Unseen.<br>Protect Your Smile.
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Upload a photo of your teeth and let our advanced AI detect cavities, plaque, and early signs of decay
+            within seconds.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
+            <a href="{{ url_for('register') }}"
+                class="px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-full transition-all shadow-cyan shadow-xl text-lg flex items-center group">
+                Start Free Scan
+                <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+            <a href="#features"
+                class="px-8 py-4 glass-card hover:bg-white/5 text-white font-semibold rounded-full transition-all text-lg">
+                Explore Features
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div id="features" class="py-20">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-16 text-white">Advanced Diagnostic Capabilities</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="glass-card p-8 hover:-translate-y-2 transition-transform duration-300 cursor-default">
+                <div class="w-14 h-14 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-6 shadow-cyan">
+                    <i class="fa-solid fa-magnifying-glass text-2xl text-cyan-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Deep Dental Analysis</h3>
+                <p class="text-gray-400">Our CNN model detects everything from early enamel damage to severe pulp decay
+                    with clinical-grade accuracy.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="glass-card p-8 hover:-translate-y-2 transition-transform duration-300 cursor-default">
+                <div class="w-14 h-14 bg-cyan-500/20 rounded-2xl flex items-center justify-center mb-6 shadow-cyan">
+                    <i class="fa-solid fa-file-medical text-2xl text-cyan-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Smart Diagnostic Reports</h3>
+                <p class="text-gray-400">Receive comprehensive hazard reports, risk level assessments, and visual
+                    highlights of problem areas instantly.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="glass-card p-8 hover:-translate-y-2 transition-transform duration-300 cursor-default">
+                <div class="w-14 h-14 bg-indigo-500/20 rounded-2xl flex items-center justify-center mb-6 shadow-cyan">
+                    <i class="fa-solid fa-heart-pulse text-2xl text-cyan-400"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Personalized Care Engine</h3>
+                <p class="text-gray-400">Get tailored daily routines, brushing guides, and dietary recommendations based
+                    on your unique scan results.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
