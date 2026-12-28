@@ -1,5 +1,7 @@
 # 🦷 Futuristic Dental AI Software
 
+[![CI](https://github.com/harshith1432/Futuristic-Dental-AI-Software/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Futuristic-Dental-AI-Software/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 Welcome to the **Futuristic Dental AI Software**, a smart web application designed to empower individuals with instant, AI-driven dental health analysis. By simply uploading a photo of your teeth or a dental X-ray, this platform utilizes advanced Computer Vision and Deep Learning (PyTorch CNN) to detect cavities, gauge severity, and provide actionable dental care plans.
 
 ---
